@@ -1,10 +1,13 @@
 // Hesap Kitap: keeps a copy of the app files so it opens without internet.
 // Your data never passes through here; it stays in the app's storage on the device.
-const CACHE = 'hesap-kitap-v1';
+// Change CACHE whenever the app files change, so phones pick up the new copy.
+const CACHE = 'hesap-kitap-v8';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE)
+    .then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -23,9 +26,13 @@ self.addEventListener('fetch', event => {
 });
 
 function fromNetwork(req) {
+  // the page itself is always checked with the server, so an update shows on the next open
+  const net = req.mode === 'navigate'
+    ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(plain)
+    : fetch(req);
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('timeout')), 4000);
-    fetch(req).then(res => {
+    net.then(res => {
       clearTimeout(timer);
       if (res && res.ok) {
         const copy = res.clone();
@@ -36,6 +43,12 @@ function fromNetwork(req) {
       }
     }, err => { clearTimeout(timer); reject(err); });
   });
+}
+
+// Safari will not show a page whose response was redirected; hand it a plain copy.
+function plain(res) {
+  if (!res.redirected) return res;
+  return res.blob().then(body => new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers }));
 }
 
 function fromCache(req) {

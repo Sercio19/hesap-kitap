@@ -22,7 +22,7 @@
   --red:#be2d27; --red-soft:#fbe6e4; --green:#157a4a; --green-soft:#e2f3ea; --on-green:#ffffff;
   --amber:#8a5a00; --amber-soft:#fbefd6;
   --hover:rgba(35,67,166,.06); --overlay:rgba(23,32,51,.38); --shadow:0 10px 30px rgba(23,32,51,.16);
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647;
   --axis:#c3cbd8; --gridline:#e8edf4;
   --font-ui: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --font-fig: "DIN Alternate","Bahnschrift","DIN 2014","D-DIN",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -35,7 +35,7 @@
     --red:#ff8077; --red-soft:#3a1e22; --green:#4cc38a; --green-soft:#15302a; --on-green:#0e1f17;
     --amber:#e9b44f; --amber-soft:#3a2e14;
     --hover:rgba(142,167,255,.08); --overlay:rgba(0,0,0,.55); --shadow:0 10px 30px rgba(0,0,0,.5);
-    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
     --axis:#36435a; --gridline:#212b3d;
   }
 }
@@ -46,7 +46,7 @@
   --red:#ff8077; --red-soft:#3a1e22; --green:#4cc38a; --green-soft:#15302a; --on-green:#0e1f17;
   --amber:#e9b44f; --amber-soft:#3a2e14;
   --hover:rgba(142,167,255,.08); --overlay:rgba(0,0,0,.55); --shadow:0 10px 30px rgba(0,0,0,.5);
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
   --axis:#36435a; --gridline:#212b3d;
 }
 
@@ -230,9 +230,15 @@ button.row-main:hover{background:var(--hover)}
 .field input,.field select{border:1px solid var(--rule);border-radius:9px;padding:8px 10px;background:var(--panel);font-size:16px;min-height:42px;color:var(--ink);width:100%;min-width:0}
 .field input::placeholder{font-size:13.5px;color:var(--ink-3)}
 .field input:focus,.field select:focus{border-color:var(--pen);outline:none;box-shadow:0 0 0 3px var(--pen-soft)}
+.due-in{display:flex;gap:6px;min-width:0}
+.field .due-in .due-day{width:52px;flex:none;text-align:center;padding-left:4px;padding-right:4px}
+.field .due-in .due-mon{flex:1;min-width:0}
+.due-ref{font-size:12px;color:var(--ink-3)}
+.ver{font-size:12.5px;color:var(--ink-3);margin:12px 0 0}
 .calc{font-size:13px;color:var(--ink-2);display:grid;gap:5px;align-content:start}
 .calc b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600;min-height:42px;display:flex;align-items:center}
 .hint{font-size:13px;color:var(--ink-3);margin:0;line-height:1.4}
+.hint.warn{color:var(--amber)}
 .add-row{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:1px solid var(--rule);background:transparent;color:var(--pen);padding:13px 16px 13px 18px;font-weight:600;font-size:15px;text-align:left;border-radius:0 0 13px 13px}
 .add-row svg{width:18px;height:18px}
 .add-row:hover{background:var(--hover)}
@@ -275,7 +281,7 @@ button.row-main:hover{background:var(--hover)}
 .notice p{margin:0 0 10px;color:var(--ink-2)}
 .notice p:last-of-type{margin-bottom:14px}
 .charts{display:grid;gap:16px}
-@media (min-width:900px){.charts{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.charts{grid-template-columns:1fr 1fr}#ch-kartlar,#ch-kredi,#ch-toplam{order:1}}
 .chart{margin:0;padding:16px 16px 10px;min-width:0}
 .chart h2{margin:0;font-size:16px;font-weight:650}
 .chart .sub{margin:2px 0 6px;font-size:13px;color:var(--ink-3)}
@@ -289,12 +295,17 @@ button.row-main:hover{background:var(--hover)}
 .tick-t{font-size:11px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
 .xl{font-size:11.5px;fill:var(--ink-2)}
 .xl.demo{fill:var(--ink-3);font-style:italic}
+.xl.yr{font-weight:650;fill:var(--ink)}
+.chart-filter{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--ink-2)}
+.chart-filter select{border:1px solid var(--rule);border-radius:9px;padding:8px 10px;background:var(--panel);font-size:16px;min-height:42px;color:var(--ink);max-width:100%}
+.chart-filter select:focus{border-color:var(--pen);outline:none;box-shadow:0 0 0 3px var(--pen-soft)}
 .hit{fill:transparent;outline:none}
 .hit:focus-visible{stroke:var(--pen);stroke-width:2}
 .wash{fill:var(--ink);opacity:0}
 .wash.on{opacity:.05}
 .xh{stroke:var(--ink-3);stroke-width:1}
-.endlbl{font-size:12px;fill:var(--ink-2);font-weight:600}
+.endlbl{font-size:12px;fill:var(--ink-2);font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.chart-empty{margin:28px 0;text-align:center;color:var(--ink-3);font-size:14px}
 .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .chart-foot{display:flex;justify-content:flex-end;padding-top:4px}
 .chart-foot .link-btn{font-size:13.5px;padding:6px 4px;margin:0}
@@ -314,7 +325,26 @@ button.row-main:hover{background:var(--hover)}
 .item-amt.var{color:var(--ink-3);font-weight:400;font-size:14px}
 .item-meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 6px}
 .row-item.removed .nm{color:var(--ink-3)}
+.ended-sec{margin:0 0 24px}
+.disc{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:14px 16px 14px 18px;text-align:left;color:var(--ink);font-size:16px;font-weight:600;border-radius:13px}
+@media (hover:hover){.disc:hover{background:var(--hover)}}
+.disc[aria-expanded="true"]{border-radius:13px 13px 0 0}
+.disc .cnt{color:var(--ink-3);font-weight:500}
+.disc .chev{width:18px;height:18px;margin-left:auto;color:var(--ink-3);flex:none;transition:transform .15s}
+.disc[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.ended-note{margin:0;padding:0 18px 12px;font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+.row-item.ended .nm,.row-item.ended .owner{color:var(--ink-3)}
+.row-item.ended .chip{background:transparent;box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink-3)}
 .items-actions{margin:16px 0 24px}
+.sec-head .link-btn{font-size:14px}
+.sort-hint{margin:0;padding:0 18px 10px;font-size:13px;color:var(--ink-3)}
+.row-item.moving{cursor:default;padding-top:8px;padding-bottom:8px}
+.row-item.moving:hover{background:transparent}
+.mv-btns{display:flex;gap:6px}
+.mv{width:44px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);padding:0}
+.mv .chev{width:20px;height:20px}
+.mv:disabled{opacity:.3}
+.panel.sorting{box-shadow:0 0 0 2px var(--pen-soft)}
 .data-sec{padding:18px 20px;max-width:760px}
 .data-sec h2{margin:0 0 4px;font-size:17px}
 .data-sec p{margin:0 0 14px;color:var(--ink-2);font-size:14.5px}
@@ -409,6 +439,7 @@ button.row-main:hover{background:var(--hover)}
 'use strict';
 const $ = s => document.querySelector(s);
 const KEY = 'hesapkitap.v1';
+const APP_VERSION = '8 (3 Aralık 2026)';
 
 /* ---------- Turkish text helpers ---------- */
 const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -469,6 +500,7 @@ const ICON = {
   check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 3),
   chevL: sv('<path d="M15 5l-7 7 7 7"/>', 2.2),
   chevR: sv('<path d="M9 5l7 7-7 7"/>', 2.2),
+  chevU: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
   chevD: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
   plus: sv('<path d="M12 5v14M5 12h14"/>', 2.2),
   x: sv('<path d="M6 6l12 12M18 6L6 18"/>', 2),
@@ -506,9 +538,35 @@ function load() {
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* in-memory only */ } }
 let state = load() || emptyState();
+ensureCardSlots();
 
 /* ---------- model ---------- */
 const item = id => state.items.find(i => i.id === id);
+// an item's last month: its end month, or a loan's last installment, whichever comes first
+const itemLastMonth = it => [it.activeTo, it.type === 'loan' ? it.loanEnd : null].filter(Boolean).sort()[0] || null;
+const itemEnded = it => { const e = itemLastMonth(it); return !!e && e < keyOf(todayISO()); };
+// Each card keeps its chart color (slot) even when the cards are reordered; new cards take the lowest free slot.
+function ensureCardSlots() {
+  const cards = state.items.filter(it => it.type === 'card');
+  const used = new Set(cards.filter(c => Number.isInteger(c.slot)).map(c => c.slot));
+  let next = 0;
+  for (const c of cards) {
+    if (Number.isInteger(c.slot)) continue;
+    while (used.has(next)) next++;
+    c.slot = next; used.add(next);
+  }
+}
+// Move an item one place up (-1) or down (+1) among the items of its group shown on the Kalemler page.
+// The same order is used on the month screens.
+function moveItem(id, dir) {
+  const it = item(id);
+  const peers = state.items.filter(x => x.type === it.type && !itemEnded(x));
+  const i = peers.indexOf(it), j = i + dir;
+  if (i < 0 || j < 0 || j >= peers.length) return i;
+  const a = state.items.indexOf(it), b = state.items.indexOf(peers[j]);
+  [state.items[a], state.items[b]] = [state.items[b], state.items[a]];
+  return j;
+}
 const etype = e => (e.itemId && item(e.itemId)) ? item(e.itemId).type : e.type;
 const ename = e => { const it = e.itemId && item(e.itemId); if (it) return it.name; return (e.note || '').trim() || (e.type === 'income' ? 'Ek gelir' : 'Ekstra gider'); };
 const eowner = e => { const it = e.itemId && item(e.itemId); return (it && it.owner) || ''; };
@@ -688,7 +746,7 @@ function addDemo() {
 function removeDemo() { for (const k of allKeys()) if (state.months[k].demo) delete state.months[k]; }
 
 /* ---------- UI state & render loop ---------- */
-const ui = { screen: 'ay', view: null, expanded: new Set(), tableView: {}, stamp: null, focusAfter: null, editingCarry: false, sheet: null, undo: null, scrollTo: null };
+const ui = { screen: 'ay', view: null, expanded: new Set(), tableView: {}, stamp: null, focusAfter: null, editingCarry: false, sheet: null, undo: null, scrollTo: null, dueOff: {}, showEnded: false };
 function defaultView() { const t = keyOf(todayISO()); const r = realKeys(); return r.includes(t) ? t : r[r.length - 1]; }
 let renderQueued = false, pointerDown = false, renderAfterPointer = false;
 function requestRender() {
@@ -1006,6 +1064,31 @@ function rowHTML(k, e, t) {
 function numField(label, field, e, hint) {
   return `<label class="field">${label}<input inputmode="decimal" autocomplete="off" data-field="${field}" data-id="${e.id}" data-fkey="${field}-${e.id}" value="${Number.isFinite(e[field]) ? esc(fmt(e[field])) : ''}"${hint ? ` placeholder="${esc(hint)}"` : ''}></label>`;
 }
+// Due date is entered as a day; the month is the entry's own month unless this item is
+// usually paid in the month before (e.g. a card whose due date falls at the end of the previous month).
+const dueOffset = (k, iso) => monthsBetween(k, keyOf(iso));
+function lastDue(k, itemId) {
+  if (!itemId) return null;
+  for (const kk of realKeys().filter(x => x < k).reverse()) {
+    const e = state.months[kk].entries.find(x => x.itemId === itemId && x.dueDate);
+    if (e) return { k: kk, e };
+  }
+  return null;
+}
+function dueFieldHTML(k, e) {
+  const ref = lastDue(k, e.itemId);
+  const off = e.dueDate ? dueOffset(k, e.dueDate)
+    : e.id in ui.dueOff ? ui.dueOff[e.id]
+    : ref ? Math.max(-1, Math.min(1, dueOffset(ref.k, ref.e.dueDate))) : 0;
+  const offs = [-1, 0, 1];
+  if (!offs.includes(off)) offs.push(off);
+  offs.sort((a, b) => a - b);
+  const opts = offs.map(o => `<option value="${o}"${o === off ? ' selected' : ''}>${AY_K[mIdx(addMonths(k, o))]}</option>`).join('');
+  const day = e.dueDate ? String(+e.dueDate.slice(8)) : '';
+  const refTxt = ref && !e.dueDate ? `<small class="due-ref">${AY[mIdx(ref.k)]} ayında: ${+ref.e.dueDate.slice(8)} ${AY[mIdx(keyOf(ref.e.dueDate))]}</small>` : '';
+  return `<div class="field due-field" role="group" aria-labelledby="dl-${e.id}"><span id="dl-${e.id}">Son ödeme günü</span>
+    <span class="due-in"><input class="due-day" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="done" data-field="dueDay" data-id="${e.id}" data-fkey="dueday-${e.id}" value="${day}" placeholder="Gün" aria-label="Son ödeme günü"><select class="due-mon" data-field="dueMonth" data-id="${e.id}" data-fkey="duemon-${e.id}" aria-label="Son ödeme ayı">${opts}</select></span>${refTxt}</div>`;
+}
 function detailHTML(k, e, t, it) {
   const f = [];
   const pe = prevEntry(k, e.itemId);
@@ -1016,7 +1099,7 @@ function detailHTML(k, e, t, it) {
     const cc = cardCarry(e);
     f.push(`<div class="calc">Devreden<b>${cc == null ? '–' : fmt(cc)}</b></div>`);
   }
-  f.push(`<label class="field">Son ödeme tarihi<input type="date" data-field="dueDate" data-id="${e.id}" data-fkey="due-${e.id}" value="${e.dueDate || ''}"></label>`);
+  f.push(dueFieldHTML(k, e));
   if (t === 'loan' && it.loanEnd) {
     const left = Math.max(0, monthsBetween(k, it.loanEnd));
     f.push(`<div class="calc">Kalan borç<b>${fmt(left * (e.amount || 0))}</b></div>`);
@@ -1121,19 +1204,50 @@ function upRowHTML(o, t) {
 
 /* ---------- charts screen ---------- */
 const chartStore = {};
+// Which months the charts show: all, the last N months, or from a chosen month on.
+// The choice is kept in state.chartFrom ('all' | 'last6' | 'last12' | 'last24' | 'YYYY-MM').
+const CHART_PRESETS = [6, 12, 24];
+function chartRange() {
+  const all = allKeys();
+  const v = state.chartFrom || 'all';
+  if (!all.length) return { keys: all, sel: 'all' };
+  const last = all[all.length - 1];
+  let from = null;
+  if (/^last\d+$/.test(v)) from = addMonths(last, -(+v.slice(4) - 1));
+  else if (/^\d{4}-\d{2}$/.test(v)) from = v;
+  const keys = from ? all.filter(k => k >= from) : all;
+  if (!from || !keys.length || keys.length === all.length && !/^\d{4}-\d{2}$/.test(v)) return { keys: all, sel: 'all' };
+  return { keys, sel: /^last/.test(v) ? v : keys[0] };
+}
+function chartFilterHTML(sel) {
+  const all = allKeys();
+  if (all.length < 2) return '';
+  const last = all[all.length - 1];
+  const presets = CHART_PRESETS.filter(n => all[0] < addMonths(last, -(n - 1)))
+    .map(n => `<option value="last${n}"${sel === `last${n}` ? ' selected' : ''}>Son ${n} ay</option>`).join('');
+  const years = [...new Set(all.map(k => k.slice(0, 4)))];
+  const months = years.map(y => `<optgroup label="${y}">${all.filter(k => k.startsWith(y)).map(k => `<option value="${k}"${sel === k ? ' selected' : ''}>${monthName(k)}</option>`).join('')}</optgroup>`).join('');
+  return `<div class="chart-filter"><label for="chart-from">Grafiklerin başlangıcı</label><select id="chart-from" data-fkey="chart-from"><option value="all"${sel === 'all' ? ' selected' : ''}>Tüm aylar</option>${presets}${months}</select></div>`;
+}
 function chartsScreen() {
   const keys = allKeys(), real = realKeys();
+  const range = chartRange(), shown = range.keys;
   const hasDemo = keys.some(k => state.months[k].demo);
   const intro = hasDemo
     ? `<div class="banner"><span>Soluk aylar örnek veridir; yalnızca görünümü denemek için eklendi.</span><button class="btn small" data-action="demo-off">Örnek ayları kaldır</button></div>`
     : (real.length < 4 ? `<section class="panel notice"><p>Grafikler aylar eklendikçe dolar. Şu an ${real.length === 1 ? `yalnızca ${monthName(real[0])}` : `${real.length} ay`} var. Geçmiş ayları Ay ekranındaki ay seçiciden açıp elle girebilirsiniz.</p></section>` : '');
   const shell = (id, title, sub) => `<figure class="panel chart" id="ch-${id}"><figcaption><h2>${title}</h2><p class="sub">${sub}</p></figcaption><div class="legend-slot"></div><div class="plot" data-chart="${id}"></div><div class="chart-foot"><button class="link-btn" data-action="toggle-table" data-chart="${id}" data-fkey="tt-${id}">${ui.tableView[id] ? 'Grafik olarak göster' : 'Tablo olarak göster'}</button></div></figure>`;
-  return `<header class="page-head"><h1>Grafikler</h1><p>Aylar arası değişim. ${keys.length} ay gösteriliyor.</p></header>
+  const span = !shown.length ? '' : shown.length === 1 ? ` ${monthName(shown[0])} gösteriliyor.` : ` ${monthName(shown[0])} – ${monthName(shown[shown.length - 1])}, ${shown.length} ay gösteriliyor.`;
+  return `<header class="page-head"><h1>Grafikler</h1><p>Aylar arası değişim.${span}</p></header>
+  ${chartFilterHTML(range.sel)}
   ${intro}
   <div class="charts">
     ${shell('gg', 'Gelir ve gider', 'Ay içindeki toplam gelir ve gider')}
     ${shell('dag', 'Giderin dağılımı', 'Gider türlerine göre')}
     ${shell('kalan', 'Ay sonu kalan', 'Devreden dahil, bir sonraki aya geçen tutar')}
+    ${shell('fatura', 'Faturalar', 'Aylık fatura toplamı')}
+    ${shell('kartode', 'Kart ödemeleri', 'O ay kartlara ödenen toplam tutar')}
+    ${shell('kartlar', 'Kartlara göre borç', 'Her kartın devreden tutarı ve kalan taksitleri')}
     ${shell('kart', 'Kart borcu', 'Devreden tutar ve kalan taksitler')}
     ${shell('kredi', 'Kredi borcu', 'Kalan taksitlerin toplamı')}
     ${shell('toplam', 'Toplam borç', 'Kart borcu + kredi borcu')}
@@ -1145,19 +1259,52 @@ const CHART_DEFS = {
   kalan: { kind: 'signed', series: [{ key: 'kalan', name: 'Kalan', color: 'var(--pen)', neg: 'var(--red)' }], get: c => c.kalan },
   kart: { kind: 'line', series: [{ key: 'kart', name: 'Kart borcu', color: 'var(--pen)' }], get: c => c.cardCarry + c.cardInst },
   kredi: { kind: 'line', series: [{ key: 'kredi', name: 'Kredi borcu', color: 'var(--pen)' }], get: c => c.loanRemain },
+  fatura: { kind: 'line', series: [{ key: 'fatura', name: 'Faturalar', color: 'var(--pen)' }], get: c => c.byType.bill || 0 },
+  kartode: { kind: 'line', series: [{ key: 'kartode', name: 'Kart ödemeleri', color: 'var(--pen)' }], get: c => c.byType.card || 0 },
+  // one line per card; months where a card has nothing entered are left as gaps
+  kartlar: { kind: 'line', gaps: true, legend: true, empty: 'Bu aralıkta kart borcu girilmemiş.', series: [], seriesFor: cardSeries },
   // same total as "Toplam borç" on the month screen; the parts appear in the tooltip and the table
   toplam: { kind: 'line', series: [{ key: 'toplam', name: 'Toplam borç', color: 'var(--pen)' }], get: c => c.toplamBorc,
     parts: [{ name: 'Kart borcu', get: c => c.cardCarry + c.cardInst }, { name: 'Kredi borcu', get: c => c.loanRemain }] },
 };
+// one card's debt in a month: carry (statement − payment) + remaining installments; null when nothing is entered
+function cardDebtIn(k, itemId) {
+  const M = state.months[k];
+  const e = M && M.entries.find(x => x.itemId === itemId);
+  if (!e) return null;
+  const c = cardCarry(e), inst = Number.isFinite(e.installments) ? e.installments : null;
+  return c == null && inst == null ? null : (c || 0) + (inst || 0);
+}
+// Each card keeps its color (its slot), whatever range is shown and however the cards are ordered.
+// Past eight cards, those from the eighth slot on are drawn together as "Diğer kartlar".
+const SERIES_COLORS = [1, 2, 3, 4, 5, 6, 7, 8].map(i => `var(--s${i})`);
+function cardSeries(rows) {
+  ensureCardSlots();
+  const cards = state.items.filter(it => it.type === 'card');
+  const label = it => it.name + (it.owner ? ' ' + it.owner : '');
+  const fold = cards.length > 8;
+  const own = fold ? cards.filter(c => c.slot < 7) : cards;
+  const series = own.map(it => ({ key: it.id, name: label(it), color: SERIES_COLORS[it.slot % 8], get: r => cardDebtIn(r.k, it.id) }));
+  if (fold) {
+    const rest = cards.filter(c => c.slot >= 7);
+    series.push({ key: '_diger', name: 'Diğer kartlar', color: SERIES_COLORS[7], get: r => {
+      const vs = rest.map(it => cardDebtIn(r.k, it.id)).filter(v => v != null);
+      return vs.length ? vs.reduce((a, b) => a + b, 0) : null;
+    } });
+  }
+  return series.filter(se => rows.some(r => se.get(r) != null));
+}
 function drawCharts() {
-  const rows = allKeys().map(k => ({ k, c: calc(k), demo: !!state.months[k].demo, label: AY_K[mIdx(k)], name: monthName(k) }));
-  for (const [id, def] of Object.entries(CHART_DEFS)) {
+  const rows = chartRange().keys.map(k => ({ k, c: calc(k), demo: !!state.months[k].demo, label: AY_K[mIdx(k)], name: monthName(k) }));
+  for (const [id, base] of Object.entries(CHART_DEFS)) {
     const host = document.querySelector(`[data-chart="${id}"]`);
     if (!host) continue;
     const fig = host.closest('figure');
-    const data = rows.map(r => ({ ...r, values: Object.fromEntries(def.series.map(s => [s.key, def.get(r.c, s.key)])) }));
+    const def = base.seriesFor ? { ...base, series: base.seriesFor(rows) } : base;
+    const data = rows.map(r => ({ ...r, values: Object.fromEntries(def.series.map(s => [s.key, s.get ? s.get(r) : def.get(r.c, s.key)])) }));
     chartStore[id] = { def, data };
-    fig.querySelector('.legend-slot').innerHTML = def.series.length > 1 ? `<div class="legend">${def.series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>` : '';
+    fig.querySelector('.legend-slot').innerHTML = def.series.length > 1 || (def.legend && def.series.length) ? `<div class="legend">${def.series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>` : '';
+    if (!def.series.length) { host.innerHTML = `<p class="chart-empty">${esc(def.empty || 'Bu aralıkta veri yok.')}</p>`; continue; }
     if (ui.tableView[id]) { host.innerHTML = tableHTML(def, data); continue; }
     const W = Math.max(260, Math.floor(host.clientWidth));
     host.innerHTML = def.kind === 'line' ? lineSVG(W, def, data) : columnsSVG(W, def, data);
@@ -1189,6 +1336,22 @@ function axisHTML(W, m, sc, y) {
   }
   return g;
 }
+// x-axis labels: thinned to fit the width; when the range spans years, January shows the year instead of "Oca"
+function xLabels(data, pw) {
+  const n = data.length, out = new Map();
+  if (!n) return out;
+  const multi = new Set(data.map(d => d.k.slice(0, 4))).size > 1;
+  const room = pw / n;
+  const step = [1, 2, 3, 4, 6, 12].find(st => st * room >= (multi ? 34 : 30)) || 12;
+  const jan = multi ? data.findIndex(d => d.k.endsWith('-01')) : -1;
+  const anchor = jan >= 0 ? jan : n - 1;
+  data.forEach((d, i) => {
+    if ((((i - anchor) % step) + step) % step) return;
+    const yr = multi && d.k.endsWith('-01');
+    out.set(i, { text: yr ? d.k.slice(0, 4) : d.label, cls: `xl${yr ? ' yr' : ''}${d.demo ? ' demo' : ''}` });
+  });
+  return out;
+}
 function columnsSVG(W, def, data) {
   const H = 232, m = { l: 50, r: 6, t: 12, b: 30 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
@@ -1200,7 +1363,7 @@ function columnsSVG(W, def, data) {
   if (hi === 0 && lo === 0) hi = 1;
   const sc = niceScale(lo, hi, 4);
   const y = v => m.t + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph;
-  const n = data.length, band = pw / n, y0 = y(0);
+  const n = data.length, band = pw / n, y0 = y(0), xl = xLabels(data, pw);
   let washes = '', marks = '', labels = '', hits = '';
   data.forEach((d, i) => {
     const bx = m.l + band * i, cx = bx + band / 2;
@@ -1227,14 +1390,17 @@ function columnsSVG(W, def, data) {
       if (p) g += `<path d="${p}" style="fill:${v < 0 ? se.neg : se.color}"/>`;
     }
     marks += `<g${d.demo ? ' opacity=".45"' : ''}>${g}</g>`;
-    if (n <= 8 || i % 2 === (n - 1) % 2) labels += `<text x="${cx}" y="${H - 9}" class="xl${d.demo ? ' demo' : ''}" text-anchor="middle">${d.label}</text>`;
+    const lb = xl.get(i);
+    if (lb) labels += `<text x="${cx}" y="${H - 9}" class="${lb.cls}" text-anchor="middle">${lb.text}</text>`;
     hits += `<rect class="hit" data-i="${i}" x="${bx}" y="${m.t}" width="${band}" height="${ph + m.b}" tabindex="0" aria-label="${esc(tipText(def, d))}"/>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group">${axisHTML(W, m, sc, y)}${washes}${marks}<line x1="${m.l}" x2="${W - m.r}" y1="${Math.round(y0) + 0.5}" y2="${Math.round(y0) + 0.5}" class="base"/>${labels}${hits}</svg>`;
 }
 function lineSVG(W, def, data) {
   const H = 206, m = { l: 50, r: 16, t: 22, b: 30 };
-  const se = def.series[0];
+  const S = def.series;
+  if (S.length > 1 || def.gaps) return multiLineSVG(W, def, data, H, m);
+  const se = S[0];
   const vals = data.map(d => d.values[se.key] || 0);
   const sc = niceScale(0, Math.max(1, ...vals), 4);
   const pw = W - m.l - m.r, ph = H - m.t - m.b, n = data.length, band = pw / n;
@@ -1251,46 +1417,125 @@ function lineSVG(W, def, data) {
   const L = pts[n - 1];
   g += `<circle cx="${L[0]}" cy="${L[1]}" r="4" style="fill:${se.color};stroke:var(--panel);stroke-width:2"/>`;
   g += `<text x="${L[0] - 6}" y="${L[1] - 10}" text-anchor="end" class="endlbl">${compact(vals[n - 1])}</text>`;
-  data.forEach((d, i) => { if (n <= 8 || i % 2 === (n - 1) % 2) g += `<text x="${x(i)}" y="${H - 9}" class="xl${d.demo ? ' demo' : ''}" text-anchor="middle">${d.label}</text>`; });
+  const xl = xLabels(data, pw);
+  data.forEach((d, i) => { const lb = xl.get(i); if (lb) g += `<text x="${x(i)}" y="${H - 9}" class="${lb.cls}" text-anchor="middle">${lb.text}</text>`; });
   g += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" visibility="hidden"/><circle class="hdot" cx="0" cy="0" r="5" style="fill:${se.color};stroke:var(--panel);stroke-width:2" visibility="hidden"/>`;
   data.forEach((d, i) => { g += `<rect class="hit" data-i="${i}" data-x="${pts[i][0]}" data-y="${pts[i][1]}" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ph + m.b}" tabindex="0" aria-label="${esc(tipText(def, d))}"/>`; });
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group">${g}</svg>`;
 }
+// several lines on one scale (e.g. one per card): no area fill, a gap where a month has no value,
+// names at the line ends when there are four lines or fewer, one hover dot per line
+function multiLineSVG(W, def, data, H, m) {
+  const S = def.series, n = data.length;
+  const val = (d, se) => { const v = d.values[se.key]; return v == null ? null : v; };
+  let hi = 1, lo = 0; // a card paid above its statement can dip below zero
+  for (const d of data) for (const se of S) { const v = val(d, se); if (v != null) { hi = Math.max(hi, v); lo = Math.min(lo, v); } }
+  const sc = niceScale(-lo > hi * 0.02 ? lo : 0, hi, 4); // a tiny dip below zero doesn't get its own band
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, band = pw / n;
+  const x = i => m.l + band * (i + 0.5), y = v => m.t + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph;
+  const y0 = y(0), fr = data.findIndex(d => !d.demo);
+  let g = axisHTML(W, m, sc, y);
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Math.round(y0) + 0.5}" y2="${Math.round(y0) + 0.5}" class="base"/>`;
+  const line = (pts, color, op) => pts.length > 1 ? `<path class="ln" d="${pts.map((p, j) => `${j ? 'L' : 'M'}${p[1]},${p[2]}`).join('')}" style="stroke:${color}"${op ? ` opacity="${op}"` : ''}/>` : '';
+  S.forEach(se => {
+    let run = [];
+    const flush = () => {
+      if (run.length === 1) {
+        const [i, px, py] = run[0];
+        g += `<circle cx="${px}" cy="${py}" r="3" style="fill:${se.color}"${i < fr ? ' opacity=".45"' : ''}/>`;
+      } else if (run.length > 1) {
+        const cut = run.findIndex(p => p[0] >= fr);
+        if (fr > 0 && cut !== 0) {
+          const demoPart = cut === -1 ? run : run.slice(0, cut + 1);
+          g += line(demoPart, se.color, '.45');
+          if (cut > 0) g += line(run.slice(cut), se.color);
+        } else g += line(run, se.color);
+      }
+      run = [];
+    };
+    data.forEach((d, i) => { const v = val(d, se); if (v == null) flush(); else run.push([i, x(i), y(v)]); });
+    flush();
+  });
+  if (S.length <= 4) {
+    const labs = [];
+    S.forEach(se => {
+      let li = -1;
+      data.forEach((d, i) => { if (val(d, se) != null) li = i; });
+      if (li >= 0) labs.push({ x: x(li), y: Math.max(12, y(val(data[li], se)) - 9), text: se.name });
+    });
+    labs.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 13) labs[i].y = labs[i - 1].y + 13;
+    const over = labs.length ? labs[labs.length - 1].y - (m.t + ph - 4) : 0;
+    if (over > 0) labs.forEach(l => { l.y -= over; });
+    labs.forEach(l => { g += `<text x="${l.x - 6}" y="${l.y}" text-anchor="end" class="endlbl">${esc(l.text)}</text>`; });
+  }
+  const xl = xLabels(data, pw);
+  data.forEach((d, i) => { const lb = xl.get(i); if (lb) g += `<text x="${x(i)}" y="${H - 9}" class="${lb.cls}" text-anchor="middle">${lb.text}</text>`; });
+  g += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" visibility="hidden"/>`;
+  S.forEach(se => { g += `<circle class="hdot" cx="0" cy="0" r="4.5" style="fill:${se.color};stroke:var(--panel);stroke-width:2" visibility="hidden"/>`; });
+  data.forEach((d, i) => {
+    const ys = S.map(se => { const v = val(d, se); return v == null ? '' : y(v).toFixed(1); }).join(',');
+    g += `<rect class="hit" data-i="${i}" data-x="${x(i)}" data-ys="${ys}" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ph + m.b}" tabindex="0" aria-label="${esc(tipText(def, d))}"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group">${g}</svg>`;
+}
 function tipText(def, d) {
   const parts = def.parts ? ` (${def.parts.map(p => `${p.name} ${tl(p.get(d.c))}`).join(' + ')})` : '';
-  return `${d.name}${d.demo ? ' (örnek)' : ''}: ` + def.series.map(s => `${s.name} ${tl(d.values[s.key] || 0)}`).join(', ') + parts;
+  const vals = def.series.filter(s => d.values[s.key] != null).map(s => `${s.name} ${tl(d.values[s.key])}`);
+  return `${d.name}${d.demo ? ' (örnek)' : ''}: ` + (vals.length ? vals.join(', ') : 'değer girilmemiş') + parts;
 }
 function tableHTML(def, data) {
   const st = def.kind === 'stacked', parts = def.parts || [];
-  return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ay</th>${parts.map(p => `<th>${esc(p.name)}</th>`).join('')}${def.series.map(s => `<th>${esc(s.name)}</th>`).join('')}${st ? '<th>Toplam</th>' : ''}</tr></thead><tbody>${data.map(d => `<tr><td>${esc(d.name)}${d.demo ? ' <span class="muted">(örnek)</span>' : ''}</td>${parts.map(p => `<td>${fmt(p.get(d.c))}</td>`).join('')}${def.series.map(s => `<td>${fmt(d.values[s.key] || 0)}</td>`).join('')}${st ? `<td>${fmt(def.series.reduce((a, s) => a + (d.values[s.key] || 0), 0))}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ay</th>${parts.map(p => `<th>${esc(p.name)}</th>`).join('')}${def.series.map(s => `<th>${esc(s.name)}</th>`).join('')}${st ? '<th>Toplam</th>' : ''}</tr></thead><tbody>${data.map(d => `<tr><td>${esc(d.name)}${d.demo ? ' <span class="muted">(örnek)</span>' : ''}</td>${parts.map(p => `<td>${fmt(p.get(d.c))}</td>`).join('')}${def.series.map(s => `<td>${d.values[s.key] == null ? '–' : fmt(d.values[s.key])}</td>`).join('')}${st ? `<td>${fmt(def.series.reduce((a, s) => a + (d.values[s.key] || 0), 0))}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ---------- items screen ---------- */
 function itemsScreen() {
   const k = ui.view;
   const first = realKeys()[0];
-  const sec = t => {
-    const list = state.items.filter(it => it.type === t);
-    if (!list.length) return '';
-    const rows = list.map(it => {
-      const chips = [];
+  // An item has ended when its last month (end month, or a loan's last installment) is before this month.
+  // Ended items stay in past months and charts; here they move to a collapsed section at the bottom.
+  const lastMonth = itemLastMonth, isEnded = itemEnded;
+  const row = (it, ended) => {
+    const t = it.type, chips = [], last = lastMonth(it);
+    if (ended) {
+      chips.push(`<span class="chip">${TYPES[t].label}</span>`);
+      chips.push(`<span class="chip">${t === 'loan' && last === it.loanEnd ? 'Son taksit' : 'Son ay'} ${monthName(last)}</span>`);
+    } else {
       if (it.dueDay) chips.push(`<span class="chip">Ayın ${dayOrd(it.dueDay)}</span>`);
       else if (t !== 'income') chips.push('<span class="chip soon">Son ödeme günü yok</span>');
       if (it.autopay) chips.push('<span class="chip">Otomatik ödeme</span>');
-      if (t === 'loan' && it.loanEnd) chips.push(`<span class="chip">Son taksit ${monthName(it.loanEnd)}</span>`);
       if (it.activeFrom && it.activeFrom > first) chips.push(`<span class="chip">${monthAbl(it.activeFrom)} itibaren</span>`);
-      if (it.activeTo) chips.push(`<span class="chip none">${monthAbl(it.activeTo)} sonra kaldırıldı</span>`);
-      const amt = it.fixed ? `<span class="item-amt">Her ay ${fmt(amountAt(it, k))}</span>` : '<span class="item-amt var">Her ay girilir</span>';
-      return `<button class="row-item${it.activeTo ? ' removed' : ''}" data-action="edit-item" data-id="${it.id}" data-fkey="item-${it.id}"><span class="row-name"><span class="nm">${esc(it.name)}</span>${it.owner ? ` <span class="owner">${esc(it.owner)}</span>` : ''}</span>${amt}${chips.length ? `<span class="item-meta">${chips.join('')}</span>` : ''}</button>`;
-    }).join('');
-    return `<section class="panel"><div class="sec-head"><h2>${TYPES[t].group}</h2></div>${rows}</section>`;
+      if (last) chips.push(`<span class="chip">${t === 'loan' && last === it.loanEnd ? 'Son taksit' : 'Son ay'} ${monthName(last)}</span>`);
+    }
+    const amt = ended ? '' : it.fixed ? `<span class="item-amt">Her ay ${fmt(amountAt(it, k))}</span>` : '<span class="item-amt var">Her ay girilir</span>';
+    return `<button class="row-item${ended ? ' ended' : ''}" data-action="edit-item" data-id="${it.id}" data-fkey="item-${it.id}"><span class="row-name"><span class="nm">${esc(it.name)}</span>${it.owner ? ` <span class="owner">${esc(it.owner)}</span>` : ''}</span>${amt}${chips.length ? `<span class="item-meta">${chips.join('')}</span>` : ''}</button>`;
   };
-  return `<header class="page-head"><h1>Kalemler</h1><p>Her yeni ay bu listeden açılır: sabit kalemler tutarıyla, diğerleri boş gelir. Tutar değişiklikleri seçtiğiniz aydan itibaren geçerli olur; geçmiş aylar değişmez.</p></header>
+  // reorder mode for one group at a time: rows get up/down buttons instead of opening the item
+  const moveRow = (it, i, n) => {
+    const nm = esc(it.name + (it.owner ? ' ' + it.owner : ''));
+    return `<div class="row-item moving"><span class="row-name"><span class="nm">${esc(it.name)}</span>${it.owner ? ` <span class="owner">${esc(it.owner)}</span>` : ''}</span><span class="mv-btns"><button class="mv" data-action="move-item" data-id="${it.id}" data-dir="-1" data-fkey="mvu-${it.id}" aria-label="${nm}, yukarı taşı"${i === 0 ? ' disabled' : ''}>${ICON.chevU}</button><button class="mv" data-action="move-item" data-id="${it.id}" data-dir="1" data-fkey="mvd-${it.id}" aria-label="${nm}, aşağı taşı"${i === n - 1 ? ' disabled' : ''}>${ICON.chevD}</button></span></div>`;
+  };
+  const sec = t => {
+    const list = state.items.filter(it => it.type === t && !isEnded(it));
+    if (!list.length) return '';
+    const sorting = ui.reorder === t && list.length > 1;
+    const toggle = list.length > 1 ? `<button class="link-btn" data-action="reorder" data-type="${t}" data-fkey="ro-${t}" aria-pressed="${sorting}">${sorting ? 'Bitti' : 'Sırala'}</button>` : '';
+    return `<section class="panel${sorting ? ' sorting' : ''}"><div class="sec-head"><h2>${TYPES[t].group}</h2>${toggle}</div>${sorting ? `<p class="sort-hint">Okları kullanarak sırayı değiştirin. Ay ekranları da bu sırayı izler.</p>${list.map((it, i) => moveRow(it, i, list.length)).join('')}` : list.map(it => row(it, false)).join('')}</section>`;
+  };
+  const ended = state.items.filter(isEnded).sort((x, y) => lastMonth(y).localeCompare(lastMonth(x)));
+  const endedHTML = ended.length ? `<section class="panel ended-sec">
+    <button class="disc" data-action="toggle-ended" aria-expanded="${ui.showEnded ? 'true' : 'false'}" aria-controls="ended-list" data-fkey="toggle-ended">Biten ve kapatılan kalemler <span class="cnt">(${ended.length})</span>${ICON.chevD}</button>
+    ${ui.showEnded ? `<div id="ended-list"><p class="ended-note">Geçmiş aylarda ve grafiklerde görünmeye devam ederler. Yeniden kullanmak için kalemi açıp "Kalemi geri al"a dokunun; kredide son taksit ayını ileri almanız yeterli.</p>${ended.map(it => row(it, true)).join('')}</div>` : ''}
+  </section>` : '';
+  return `<header class="page-head"><h1>Kalemler</h1><p>Her yeni ay bu listeden açılır: sabit kalemler tutarıyla, diğerleri boş gelir. Tutar değişiklikleri seçtiğiniz aydan itibaren geçerli olur; geçmiş aylar değişmez. Grupların sırasını başlıktaki Sırala ile değiştirebilirsiniz.</p></header>
   <div class="items-grid">${TEMPLATE_TYPES.map(sec).join('')}</div>
   <div class="items-actions"><button class="btn primary" data-action="new-item" data-fkey="new-item">${ICON.plus}Yeni kalem ekle</button></div>
+  ${endedHTML}
   <section class="panel data-sec"><h2>Veriler</h2><p>Veriler yalnızca bu cihazda, uygulamanın içinde saklanır. Kaybolmaması için ara ara yedeği kaydedin: iPhone'da açılan menüden Dosyalara Kaydet'i seçip iCloud Drive'daki Hesap Kitap klasörüne kaydedebilirsiniz. ${state.lastBackupAt ? `Son yedek: ${longDate(isoOf(new Date(state.lastBackupAt)))}.` : 'Henüz yedek alınmadı.'}</p>
     <div class="btns"><button class="btn primary" data-action="backup" data-fkey="backup">Yedeği kaydet</button><button class="btn" data-action="restore" data-fkey="restore">Yedekten yükle</button><button class="btn" data-action="export-csv">Excel için dışa aktar (CSV)</button><button class="btn danger" data-action="reset">Bütün verileri sil</button></div>
     <input type="file" id="restore-input" class="sr" tabindex="-1" aria-hidden="true">
+    <p class="ver">Uygulama sürümü: ${APP_VERSION}</p>
   </section>`;
 }
 
@@ -1299,7 +1544,8 @@ function monthOptions(sel) {
   const real = realKeys();
   let k = addMonths(real[0], -24), o = '';
   if (sel && sel < k) k = sel;
-  const end = addMonths(real[real.length - 1], 12);
+  let end = addMonths(real[real.length - 1], 12);
+  if (sel && sel > end) end = sel;
   while (k <= end) { o += `<option value="${k}"${k === sel ? ' selected' : ''}>${monthName(k)}</option>`; k = addMonths(k, 1); }
   return o;
 }
@@ -1316,7 +1562,7 @@ function openItemSheet(id) {
   ui.sheet = {
     kind: 'item', id,
     draft: it ? clone(it) : { id: null, type: 'fixed', name: '', owner: '', fixed: true, amounts: [], dueDay: null, autopay: false, loanEnd: addMonths(from, 12) },
-    from, until: '', amount: it && it.fixed ? amountAt(it, from) : null, error: '', removing: false, removeAt: from,
+    from, until: it && it.type !== 'loan' ? (it.activeTo || '') : '', amount: it && it.fixed ? amountAt(it, from) : null, error: '', removing: false, removeAt: from,
   };
   if (ui.sheet.draft.type === 'loan' && !ui.sheet.draft.loanEnd) ui.sheet.draft.loanEnd = addMonths(from, 12);
   renderSheet(id ? 'sheet-title' : 's-name');
@@ -1374,18 +1620,19 @@ function sheetHTML() {
       <div class="two">
         ${fixed ? `<label class="field">${d.type === 'loan' ? 'Aylık taksit' : 'Tutar'}<input inputmode="decimal" data-sfield="amount" data-fkey="s-amount" value="${s.amount == null ? '' : esc(fmt(s.amount))}" autocomplete="off"></label>` : ''}
         <label class="field">${isNew ? 'Başlangıç ayı' : 'Hangi aydan itibaren'}<select data-sfield="from" data-fkey="s-from">${monthOptions(s.from)}</select></label>
-        ${isNew && d.type !== 'loan' ? `<label class="field">Bitiş ayı<select data-sfield="until" data-fkey="s-until"><option value=""${s.until ? '' : ' selected'}>Devam ediyor</option>${monthOptions(s.until)}</select></label>` : ''}
+        ${d.type !== 'loan' ? `<label class="field">Bitiş ayı<select data-sfield="until" data-fkey="s-until"><option value=""${s.until ? '' : ' selected'}>Devam ediyor</option>${monthOptions(s.until)}</select></label>` : ''}
       </div>
       <div class="two${d.type === 'loan' ? ' stack-sm' : ''}">
         <label class="field">Son ödeme günü<input type="number" inputmode="numeric" min="1" max="31" data-sfield="dueDay" data-fkey="s-due" value="${d.dueDay == null ? '' : d.dueDay}" placeholder="1–31"></label>
         ${d.type === 'loan' ? `<div class="field">Son taksit ayı<div class="mpick">${monthPick(d.loanEnd || addMonths(s.from, 12))}</div></div>` : '<span></span>'}
       </div>
+      ${isNew ? '' : endSyncNote(s)}
       <p class="hint">${d.type === 'income' ? 'Gelirler için son ödeme günü gerekmez.' : 'Hatırlatma için son ödeme gününü girin. Kart gibi her ay değişen kalemlerde tarihi o ayın satırından da düzeltebilirsiniz.'}</p>
       ${d.type === 'bill' || d.type === 'fixed' ? `<label class="check"><input type="checkbox" data-sfield="autopay" data-fkey="s-auto"${d.autopay ? ' checked' : ''}><span>Otomatik ödeme<small>Son ödeme günü geldiğinde ödendi sayılır.</small></span></label>` : ''}
       ${s.error ? `<p class="err" role="alert">${esc(s.error)}</p>` : ''}
     </div>
     <div class="sheet-actions">
-      ${isNew ? '' : (item(s.id).activeTo ? '<button class="btn left" data-action="item-restore">Kalemi geri al</button>' : '<button class="btn danger left" data-action="item-remove-ask">Kalemi kaldır</button>')}
+      ${isNew ? '' : (item(s.id).activeTo && item(s.id).activeTo < keyOf(todayISO()) ? '<button class="btn left" data-action="item-restore">Kalemi geri al</button>' : '<button class="btn danger left" data-action="item-remove-ask">Kalemi kaldır</button>')}
       <button class="btn" data-action="sheet-close">Vazgeç</button>
       <button class="btn primary" data-action="item-save">${isNew ? 'Ekle' : 'Kaydet'}</button>
     </div>
@@ -1449,7 +1696,32 @@ function onSheetField(el) {
   else if (f === 'removeAt') s.removeAt = el.value;
   else if (f === 'until') s.until = el.value;
   if (s.error) { s.error = ''; renderSheet(); return; }
-  if (f === 'type' || f === 'fixed') renderSheet();
+  if (f === 'type' || f === 'fixed' || ((f === 'until' || f === 'loanEndM' || f === 'loanEndY') && s.id)) renderSheet();
+}
+// Changing an item's end month (or a loan's last installment) on an existing item:
+// opened months that fall outside the new range lose the item's row, months that come back into range get one.
+function itemAfterEdit(s) {
+  const it = item(s.id), d = s.draft;
+  const probe = { ...it, type: d.type, loanEnd: d.type === 'loan' ? d.loanEnd : undefined };
+  if (d.type !== 'loan') { if (s.until) probe.activeTo = s.until; else delete probe.activeTo; }
+  return probe;
+}
+function endSyncChanges(s) {
+  const it = item(s.id), probe = itemAfterEdit(s);
+  const has = k => state.months[k].entries.some(e => e.itemId === it.id);
+  const lost = [], gained = [];
+  for (const k of realKeys()) {
+    const was = isActive(it, k), now = isActive(probe, k);
+    if (was && !now && has(k)) lost.push(k);
+    else if (!was && now && !has(k)) gained.push(k);
+  }
+  return { lost, gained };
+}
+const monthList = ks => ks.length <= 2 ? ks.map(monthName).join(', ') : `${monthName(ks[0])} – ${monthName(ks[ks.length - 1])} (${ks.length} ay)`;
+function endSyncNote(s) {
+  const { lost, gained } = endSyncChanges(s);
+  return (lost.length ? `<p class="hint warn">Kaydedince bu kalemin satırı şu aylardan silinir: ${monthList(lost)}.</p>` : '')
+    + (gained.length ? `<p class="hint">Kaydedince kalem şu aylara da eklenir: ${monthList(gained)}.</p>` : '');
 }
 function saveItem() {
   const s = ui.sheet, d = s.draft;
@@ -1459,8 +1731,10 @@ function saveItem() {
   if (!d.name) err = 'Kalemin adını yazın.';
   else if (fixed && !(Number.isFinite(s.amount) && s.amount > 0)) err = d.type === 'loan' ? 'Aylık taksiti sayı olarak girin, örneğin 9.120.' : 'Tutarı sayı olarak girin, örneğin 1.000.';
   else if (d.dueDay != null && !(d.dueDay >= 1 && d.dueDay <= 31)) err = 'Son ödeme günü 1 ile 31 arasında olmalı.';
-  else if (d.type === 'loan' && d.loanEnd < s.from) err = 'Son taksit ayı başlangıç ayından önce olamaz.';
-  else if (!s.id && d.type !== 'loan' && s.until && s.until < s.from) err = 'Bitiş ayı başlangıç ayından önce olamaz.';
+  const startK = s.id ? (item(s.id).activeFrom || realKeys()[0]) : s.from;
+  if (err) {}
+  else if (d.type === 'loan' && d.loanEnd < startK) err = s.id ? `Son taksit ayı, kredinin başladığı aydan (${monthName(startK)}) önce olamaz.` : 'Son taksit ayı başlangıç ayından önce olamaz.';
+  else if (d.type !== 'loan' && s.until && s.until < startK) err = s.id ? `Bitiş ayı, kalemin başladığı aydan (${monthName(startK)}) önce olamaz.` : 'Bitiş ayı başlangıç ayından önce olamaz.';
   if (err) { s.error = err; renderSheet(); return; }
   d.fixed = fixed;
   if (d.type !== 'card') d.owner = '';
@@ -1477,8 +1751,12 @@ function saveItem() {
   } else {
     const it = item(s.id);
     const dueChanged = it.dueDay !== d.dueDay;
+    const { lost, gained } = endSyncChanges(s);
     Object.assign(it, d);
+    if (it.type !== 'loan') { delete it.loanEnd; if (s.until) it.activeTo = s.until; else delete it.activeTo; }
     if (!fixed) it.amounts = it.amounts || [];
+    for (const k of lost) state.months[k].entries = state.months[k].entries.filter(e => e.itemId !== it.id);
+    for (const k of gained) state.months[k].entries.push(newEntryFor(it, k));
     for (const k of realKeys()) {
       if (k < s.from) continue;
       for (const e of state.months[k].entries) {
@@ -1490,6 +1768,7 @@ function saveItem() {
     }
     toast('Değişiklikler kaydedildi');
   }
+  ensureCardSlots();
   closeSheet();
   requestRender();
 }
@@ -1593,6 +1872,7 @@ function restoreFrom(file) {
         const at = s.exportedAt && !isNaN(Date.parse(s.exportedAt)) ? s.exportedAt : null;
         delete s.exportedAt; delete s.backupSnooze;
         state = s;
+        ensureCardSlots();
         // the file just loaded is itself the latest backup
         state.lastBackupAt = at; state.backupHash = at ? dataHash() : null;
         ui.view = defaultView(); ui.screen = 'ay'; ui.expanded.clear(); ui.tableView = {}; toast('Yedek yüklendi');
@@ -1638,13 +1918,24 @@ function chartTip(h) {
   const i = +h.dataset.i, d = st.data[i], def = st.def;
   let rows = def.series.map(se => { const v = d.values[se.key] || 0; return { name: se.name, value: tl(v), color: def.kind === 'signed' && v < 0 ? se.neg : se.color }; });
   if (def.kind === 'stacked') { rows = rows.reverse(); rows.unshift({ name: 'Toplam', value: tl(def.series.reduce((a, se) => a + (d.values[se.key] || 0), 0)) }); }
-  if (def.kind === 'line') rows = rows.map(r => ({ ...r, color: null }));
+  const multi = def.kind === 'line' && (def.series.length > 1 || def.gaps);
+  if (multi) {
+    // largest first, with the month's total on top
+    const have = def.series.map(se => ({ se, v: d.values[se.key] })).filter(o => o.v != null).sort((a, b) => b.v - a.v);
+    rows = have.map(o => ({ name: o.se.name, value: tl(o.v), color: o.se.color }));
+    if (have.length > 1) rows.unshift({ name: 'Toplam', value: tl(have.reduce((a, o) => a + o.v, 0)) });
+    if (!have.length) rows = [{ name: 'Bu ay için değer girilmemiş' }];
+  } else if (def.kind === 'line') rows = rows.map(r => ({ ...r, color: null }));
   if (def.parts) rows.push(...def.parts.map(p => ({ name: p.name, value: tl(p.get(d.c)) })));
   fig.querySelectorAll('.wash').forEach(w => w.classList.toggle('on', +w.dataset.i === i));
   if (def.kind === 'line') {
-    const xh = fig.querySelector('.xh'), hd = fig.querySelector('.hdot');
+    const xh = fig.querySelector('.xh');
     xh.setAttribute('x1', h.dataset.x); xh.setAttribute('x2', h.dataset.x); xh.setAttribute('visibility', 'visible');
-    hd.setAttribute('cx', h.dataset.x); hd.setAttribute('cy', h.dataset.y); hd.setAttribute('visibility', 'visible');
+    const ys = h.dataset.ys != null ? h.dataset.ys.split(',') : [h.dataset.y];
+    fig.querySelectorAll('.hdot').forEach((hd, j) => {
+      if (ys[j]) { hd.setAttribute('cx', h.dataset.x); hd.setAttribute('cy', ys[j]); hd.setAttribute('visibility', 'visible'); }
+      else hd.setAttribute('visibility', 'hidden');
+    });
   }
   showTipAt(h, d.name + (d.demo ? ' (örnek)' : ''), rows);
 }
@@ -1681,8 +1972,22 @@ function commitField(el) {
     if (Number.isNaN(v)) { toast('Tutarı sayı olarak yazın, örneğin 1.250 ya da 1250,50'); el.value = Number.isFinite(e[f]) ? fmt(e[f]) : ''; return; }
     if (e[f] === v) { el.value = v == null ? '' : fmt(v); return; }
     e[f] = v;
-  } else if (f === 'dueDate') {
-    e.dueDate = el.value || null;
+  } else if (f === 'dueDay' || f === 'dueMonth') {
+    const { k } = findEntry(e.id);
+    const dayEl = document.querySelector(`input[data-field="dueDay"][data-id="${e.id}"]`);
+    const monEl = document.querySelector(`select[data-field="dueMonth"][data-id="${e.id}"]`);
+    const off = monEl ? +monEl.value : 0;
+    const raw = dayEl ? dayEl.value.trim() : '';
+    if (f === 'dueMonth') ui.dueOff[e.id] = off;
+    if (!raw) {
+      if (f === 'dueDay') e.dueDate = null;
+    } else if (!/^\d{1,2}$/.test(raw) || +raw < 1 || +raw > 31) {
+      toast('Son ödeme gününü 1 ile 31 arasında bir sayı olarak yazın');
+      if (dayEl) dayEl.value = e.dueDate ? String(+e.dueDate.slice(8)) : '';
+      return;
+    } else {
+      e.dueDate = dateFor(addMonths(k, off), +raw); // a day past the month's end becomes its last day
+    }
   } else if (f === 'note') {
     const v = el.value.trim();
     if ((e.note || '') === v) return;
@@ -1693,6 +1998,7 @@ function commitField(el) {
 document.addEventListener('change', ev => {
   const el = ev.target;
   if (el.id === 'restore-input') { restoreFrom(el.files && el.files[0]); el.value = ''; return; }
+  if (el.id === 'chart-from') { state.chartFrom = el.value; hideTip(); ui.focusAfter = 'chart-from'; requestRender(); return; }
   if (el.dataset.sfield) return onSheetField(el);
   if (el.dataset.field) commitField(el);
 });
@@ -1755,7 +2061,7 @@ document.addEventListener('click', ev => {
   const a = el.dataset.action, id = el.dataset.id;
   switch (a) {
     case 'tab':
-      ui.screen = el.dataset.tab; ui.expanded.clear(); ui.editingCarry = false;
+      ui.screen = el.dataset.tab; ui.expanded.clear(); ui.editingCarry = false; ui.reorder = null;
       window.scrollTo(0, 0);
       requestRender(); break;
     case 'mprev': case 'mnext':
@@ -1850,6 +2156,7 @@ document.addEventListener('click', ev => {
       break;
     }
     case 'backup': backupJSON(); break;
+    case 'toggle-ended': ui.showEnded = !ui.showEnded; ui.focusAfter = 'toggle-ended'; requestRender(); break;
     case 'backup-later':
       state.backupSnooze = new Date(Date.now() + 3 * DAY_MS).toISOString();
       toast('Yedek hatırlatması 3 gün sonra tekrar gösterilecek');
@@ -1880,6 +2187,15 @@ document.addEventListener('click', ev => {
       ui.tableView[el.dataset.chart] = !ui.tableView[el.dataset.chart]; requestRender(); break;
     case 'new-item': openItemSheet(null); break;
     case 'edit-item': openItemSheet(id); break;
+    case 'reorder': { const t = el.dataset.type; ui.reorder = ui.reorder === t ? null : t; ui.focusAfter = 'ro-' + t; requestRender(); break; }
+    case 'move-item': {
+      const dir = +el.dataset.dir, it = item(id);
+      const j = moveItem(id, dir);
+      const n = state.items.filter(x => x.type === it.type && !itemEnded(x)).length;
+      // keep focus on the moved item; if it reached the end, on its other arrow
+      ui.focusAfter = (dir < 0 && j === 0) ? 'mvd-' + id : (dir > 0 && j === n - 1) ? 'mvu-' + id : (dir < 0 ? 'mvu-' : 'mvd-') + id;
+      requestRender(); break;
+    }
     case 'sheet-back': if (ev.target === el) closeSheet(); break;
     case 'sheet-close': closeSheet(); break;
     case 'item-save': saveItem(); break;
